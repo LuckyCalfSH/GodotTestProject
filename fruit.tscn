@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://0dai0teklt0k"]
+
+[ext_resource type="Texture2D" uid="uid://cqwue8wqcldrl" path="res://rocky01.png" id="1_dajs1"]
+[ext_resource type="Script" uid="uid://xye00n4ghicv" path="res://Fruit.cs" id="1_t45jj"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_txyar"]
+friction = 0.5
+bounce = 0.25
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_txyar"]
+radius = 50.0
+
+[node name="Fruit" type="RigidBody2D" unique_id=1278457688]
+physics_material_override = SubResource("PhysicsMaterial_txyar")
+script = ExtResource("1_t45jj")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1545364841]
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("1_dajs1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1709421278]
+shape = SubResource("CircleShape2D_txyar")
