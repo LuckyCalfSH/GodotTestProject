@@ -1,9 +1,12 @@
 using Godot;
 using System;
+using System.Threading.Tasks;
 
 public partial class Main : Node2D
 {
 	[Export] public PackedScene fruit;
+
+	public bool clickReady = true;
 	
 	public void SpawnFruit(int type)
 	{
@@ -13,11 +16,17 @@ public partial class Main : Node2D
 		AddChild(newFruit);
 	}
 
-	public override void _Input(InputEvent @event)
+	public override async void _Input(InputEvent @event)
 	{
 		RandomNumberGenerator rng = new RandomNumberGenerator();
-		if (@event.IsActionPressed("click"))
+		if (@event.IsActionPressed("click") && clickReady)
 		{
+		
+			//Next event only possible after timer timeout
+			clickReady = false;		
+			await ToSignal(GetTree().CreateTimer(0.4), SceneTreeTimer.SignalName.Timeout);
+			clickReady = true;
+
 			SpawnFruit(rng.RandiRange(0,4));
 		}
 	}
