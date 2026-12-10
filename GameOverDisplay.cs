@@ -7,7 +7,9 @@ public partial class GameOverDisplay : Sprite2D
 	{
 		this.Visible = true;
 		GetNode<Button>("Button").Disabled = false;
+#if (GODOT_WEB)
 		GetNode<Button>("Button2").Disabled = false;
+#endif
 	}
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
