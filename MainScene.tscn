@@ -4,59 +4,231 @@
 [ext_resource type="Script" uid="uid://d13h0f2lcvqs1" path="res://Main.cs" id="1_uxrcv"]
 [ext_resource type="PackedScene" uid="uid://0dai0teklt0k" path="res://fruit.tscn" id="2_rf2cd"]
 [ext_resource type="Texture2D" uid="uid://neinc785lt3k" path="res://icon.svg" id="2_x4av3"]
+[ext_resource type="AudioStream" uid="uid://ey3qnriw80y8" path="res://Audio/WAV_Summer_Night.wav" id="4_4mcbk"]
+[ext_resource type="Texture2D" uid="uid://dlid1fd41io1l" path="res://Textures/jar.png" id="4_a814b"]
+[ext_resource type="Script" uid="uid://bqesqa2wq6oo0" path="res://Bgm.cs" id="5_nm5af"]
+[ext_resource type="Script" uid="uid://exlpbb1fp6d4" path="res://Score.cs" id="5_rf2cd"]
+[ext_resource type="Script" uid="uid://lpo87yntxyho" path="res://GameOverArea.cs" id="6_5crlr"]
+[ext_resource type="Texture2D" uid="uid://duvsf67l6xb2d" path="res://Textures/CautionYellow.png" id="7_torvr"]
+[ext_resource type="Texture2D" uid="uid://cg5hah4oid7ix" path="res://Textures/warning-sign.png" id="8_8xkvn"]
+[ext_resource type="Texture2D" uid="uid://fsg0nuit45t2" path="res://Textures/GameOver.png" id="9_yvb8b"]
+[ext_resource type="Texture2D" uid="uid://x6u7hwiv2e2i" path="res://Textures/RestartButton.png" id="10_3hf6u"]
+[ext_resource type="Script" uid="uid://diko33jtpiskw" path="res://GameOverDisplay.cs" id="10_4mcbk"]
+[ext_resource type="Script" uid="uid://cw86p1hndhq5w" path="res://RestartButton.cs" id="11_4mcbk"]
+[ext_resource type="Texture2D" uid="uid://c5rhla5xnd2c2" path="res://Textures/QuitButton.png" id="15_8s4c3"]
+[ext_resource type="AudioStream" uid="uid://bte2u227he5yp" path="res://Audio/pop-1-35897.mp3" id="15_mctxq"]
+[ext_resource type="Script" uid="uid://hygm31vg3vd2" path="res://QuitButton.cs" id="16_3slyh"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_2huyj"]
 
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_txyar"]
-a = Vector2(0, -64)
-b = Vector2(0, 63)
+a = Vector2(-0.5714264, -98.285706)
+b = Vector2(-0.5714264, 99.07141)
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_jd42b"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_d6dr6"]
 
-[node name="Node2D" type="Node2D" unique_id=1536413292]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_reod1"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_txyar"]
+font_size = 48
+outline_size = 6
+outline_color = Color(1, 0, 0, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_txyar"]
+size = Vector2(1025, 38.5)
+
+[sub_resource type="LabelSettings" id="LabelSettings_reod1"]
+font_size = 48
+outline_size = 6
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_kqmfk"]
+font_size = 36
+outline_size = 6
+outline_color = Color(0, 0, 1, 1)
+
+[node name="Main" type="Node2D" unique_id=1536413292 node_paths=PackedStringArray("spawnLocation")]
 script = ExtResource("1_uxrcv")
 fruit = ExtResource("2_rf2cd")
+spawnLocation = NodePath("FruitSpawn")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=763387885]
-position = Vector2(580.74994, 325.74997)
-scale = Vector2(1.2408406, 0.80895334)
+[node name="FruitSpawn" type="Node2D" parent="." unique_id=249930119]
+position = Vector2(570, 95)
+
+[node name="BG" type="Sprite2D" parent="." unique_id=763387885]
+position = Vector2(576.12494, 324.625)
+scale = Vector2(1.24111, 0.81809586)
 texture = ExtResource("1_3mqji")
 
-[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=60547740]
-position = Vector2(381.74994, 348.74997)
+[node name="BGM" type="AudioStreamPlayer" parent="BG" unique_id=502636889]
+stream = ExtResource("4_4mcbk")
+autoplay = true
+script = ExtResource("5_nm5af")
+
+[node name="Container" type="Sprite2D" parent="." unique_id=242709273]
+position = Vector2(570.5, 356.15698)
+scale = Vector2(1.4020407, 0.9061433)
+texture = ExtResource("4_a814b")
+
+[node name="Wall1" type="StaticBody2D" parent="." unique_id=60547740]
+editor_description = "Wall"
+visible = false
+position = Vector2(234, 403)
 scale = Vector2(3.5, 3.5)
 physics_material_override = SubResource("PhysicsMaterial_2huyj")
 
-[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=1972044705]
+[node name="Sprite2D" type="Sprite2D" parent="Wall1" unique_id=1972044705]
 scale = Vector2(0.015624999, 1)
 texture = ExtResource("2_x4av3")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1187217875]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Wall1" unique_id=1187217875]
 shape = SubResource("SegmentShape2D_txyar")
 
-[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=1943064165]
-position = Vector2(576.74994, 565.75)
+[node name="Wall2" type="StaticBody2D" parent="." unique_id=1943064165]
+editor_description = "Wall"
+visible = false
+position = Vector2(571.74994, 625)
 rotation = 1.5707964
 scale = Vector2(3.5, 3.5)
 physics_material_override = SubResource("PhysicsMaterial_jd42b")
 
-[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D2" unique_id=1965862320]
+[node name="Sprite2D" type="Sprite2D" parent="Wall2" unique_id=1965862320]
 scale = Vector2(0.015624999, 1)
 texture = ExtResource("2_x4av3")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=1584049166]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Wall2" unique_id=1584049166]
 shape = SubResource("SegmentShape2D_txyar")
 
-[node name="StaticBody2D3" type="StaticBody2D" parent="." unique_id=1010240942]
-position = Vector2(771.74994, 348.74997)
+[node name="Wall3" type="StaticBody2D" parent="." unique_id=1010240942]
+editor_description = "Wall"
+visible = false
+position = Vector2(912, 397)
 scale = Vector2(3.5, 3.5)
 physics_material_override = SubResource("PhysicsMaterial_d6dr6")
 
-[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D3" unique_id=198651565]
+[node name="Sprite2D" type="Sprite2D" parent="Wall3" unique_id=198651565]
 scale = Vector2(0.015624999, 1)
 texture = ExtResource("2_x4av3")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D3" unique_id=1281687522]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Wall3" unique_id=1281687522]
 shape = SubResource("SegmentShape2D_txyar")
+
+[node name="Bumper1" type="StaticBody2D" parent="." unique_id=1187839566]
+visible = false
+position = Vector2(196.99998, 97)
+scale = Vector2(3.5, 3.5)
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bumper1" unique_id=1131058114]
+position = Vector2(1.5258789e-05, 0)
+scale = Vector2(0.99999994, 0.99999994)
+shape = SubResource("RectangleShape2D_reod1")
+
+[node name="Bumper2" type="StaticBody2D" parent="." unique_id=1425600534]
+visible = false
+position = Vector2(945.00006, 95.00001)
+scale = Vector2(3.5, 3.5)
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bumper2" unique_id=1220751786]
+position = Vector2(1.5258789e-05, 0)
+scale = Vector2(0.99999994, 0.99999994)
+shape = SubResource("RectangleShape2D_reod1")
+
+[node name="Label" type="Label" parent="." unique_id=289242356]
+offset_left = 958.0
+offset_top = 127.0
+offset_right = 1079.0
+offset_bottom = 194.0
+text = "NEXT"
+label_settings = SubResource("LabelSettings_txyar")
+
+[node name="Fruit" parent="Label" unique_id=1278457688 instance=ExtResource("2_rf2cd")]
+position = Vector2(63, 120)
+
+[node name="GameOverArea" type="Area2D" parent="." unique_id=149522392]
+position = Vector2(574, 84)
+script = ExtResource("6_5crlr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GameOverArea" unique_id=1068179931]
+shape = SubResource("RectangleShape2D_txyar")
+
+[node name="CautionBG" type="Sprite2D" parent="GameOverArea" unique_id=792270695]
+visible = false
+position = Vector2(-1.9999771, 3.2186508e-06)
+scale = Vector2(0.53281254, 0.12708332)
+texture = ExtResource("7_torvr")
+
+[node name="CautionIcon" type="Sprite2D" parent="GameOverArea/CautionBG" unique_id=581965889]
+position = Vector2(3.753662, 0)
+scale = Vector2(0.093841635, 0.39344266)
+texture = ExtResource("8_8xkvn")
+
+[node name="Timer" type="Timer" parent="GameOverArea/CautionBG" unique_id=719366576]
+one_shot = true
+
+[node name="GameOverDisplay" type="Sprite2D" parent="." unique_id=1399992698]
+visible = false
+z_index = 5
+position = Vector2(572.5, 367.81253)
+scale = Vector2(0.5335937, 0.47829866)
+texture = ExtResource("9_yvb8b")
+script = ExtResource("10_4mcbk")
+
+[node name="Button" type="Button" parent="GameOverDisplay" unique_id=1237217936]
+offset_left = -208.96051
+offset_top = -56.05813
+offset_right = 206.64542
+offset_bottom = 107.019936
+icon = ExtResource("10_3hf6u")
+flat = true
+autowrap_trim_flags = 192
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("11_4mcbk")
+
+[node name="Button2" type="Button" parent="GameOverDisplay" unique_id=1042257640]
+offset_left = -208.96051
+offset_top = 63.11426
+offset_right = 206.64542
+offset_bottom = 226.19232
+icon = ExtResource("15_8s4c3")
+flat = true
+autowrap_trim_flags = 192
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("16_3slyh")
+
+[node name="Score" type="Label" parent="." unique_id=1657574373]
+offset_left = 60.0
+offset_top = 133.0
+offset_right = 188.0
+offset_bottom = 200.0
+text = "Score"
+label_settings = SubResource("LabelSettings_reod1")
+horizontal_alignment = 1
+script = ExtResource("5_rf2cd")
+
+[node name="Points" type="Label" parent="Score" unique_id=438488776]
+layout_mode = 0
+offset_top = 69.0
+offset_right = 130.0
+offset_bottom = 126.0
+text = "00000"
+label_settings = SubResource("LabelSettings_kqmfk")
+horizontal_alignment = 1
+
+[node name="SFX" type="AudioStreamPlayer" parent="." unique_id=1475745499]
+stream = ExtResource("15_mctxq")
+
+[connection signal="GameOver" from="GameOverArea" to="." method="GameOver"]
+[connection signal="GameOver" from="GameOverArea" to="GameOverDisplay" method="GameOver"]
+[connection signal="body_entered" from="GameOverArea" to="GameOverArea" method="OnBodyEntered"]
+[connection signal="body_exited" from="GameOverArea" to="GameOverArea" method="OnBodyExited"]
+[connection signal="timeout" from="GameOverArea/CautionBG/Timer" to="GameOverArea" method="OnTimerTimeout"]
+[connection signal="pressed" from="GameOverDisplay/Button" to="GameOverDisplay/Button" method="OnPressed"]
+[connection signal="pressed" from="GameOverDisplay/Button2" to="GameOverDisplay/Button2" method="OnPressed"]
